@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FUK BLOG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="img/cropped-logoFuk.webp" alt="">
+                <div>
+                    <h1>FUK BLOG</h1>
+                    <span>Information Verification System</span>
+                </div>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="public.html">Verifications</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+                <div class="auth-buttons">
+                    <span class="user-greeting">Hi, <span id="userName">User</span></span>
+                    <button onclick="logout()" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <button class="btn btn-primary" onclick="showSubmitForm()">
+                    <i class="fas fa-plus"></i> New Submission
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" id="userStats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Submissions</h3>
+                        <p class="stat-value" id="totalSubmissions">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon verified">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Verified True</h3>
+                        <p class="stat-value" id="verifiedTrue">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon false">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Verified False</h3>
+                        <p class="stat-value" id="verifiedFalse">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Pending</h3>
+                        <p class="stat-value" id="pendingSubmissions">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Claim Form (Hidden by default) -->
+            <div class="submit-form-container" id="submitForm" style="display: none;">
+                <div class="form-card">
+                    <h2>Submit Information for Verification</h2>
+                    <form id="submissionForm">
+                        <div class="form-group">
+                            <label for="claimTitle">Claim Title</label>
+                            <input type="text" id="claimTitle" required placeholder="Enter a clear title">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="claimType">Submission Type</label>
+                            <select id="claimType" required>
+                                <option value="">Select type</option>
+                                <option value="text">Text Claim</option>
+                                <option value="url">News Article URL</option>
+                                <option value="image">Image</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="claimContent">Content / URL</label>
+                            <textarea id="claimContent" rows="4" required placeholder="Paste your text or URL here"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Supporting Description</label>
+                            <textarea id="description" rows="3" placeholder="Add context or sources"></textarea>
+                        </div>
+
+                        <div class="form-group file-upload-area" id="fileUploadArea">
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                            <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload image (optional)</p>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" onclick="hideSubmitForm()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Submit for Verification</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- My Submissions Table -->
+            <div class="submissions-section">
+                <h2>My Submissions</h2>
+                <div class="table-container">
+                    <table id="userSubmissions">
+                        <thead>
+                            <tr>
+                                <th>Claim Title</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Admin Explanation</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userSubmissionsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report Suspicious Content</h3>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="reportReason">Reason</label>
+                    <select id="reportReason" required>
+                        <option value="">Select reason</option>
+                        <option value="misleading">Misleading Information</option>
+                        <option value="inappropriate">Inappropriate Content</option>
+                        <option value="incorrect">Incorrect Verification</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportDetails">Details</label>
+                    <textarea id="reportDetails" rows="4" placeholder="Explain your concern..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Report</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadUserDashboard();
+        });
+
+        document.getElementById('submissionForm').addEventListener('submit', handleSubmission);
+        document.getElementById('reportForm').addEventListener('submit', handleReport);
+    </script>
+</body>
+</html>

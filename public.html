@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Verifications - FUK BLOG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+               <img src="img/cropped-logoFuk.webp" alt="logo">
+                <div>
+                    <h1>FUK BLOG</h1>
+                    <span>Information Verification System</span>
+                </div>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="public.html" class="active">Verifications</a>
+                <a href="dashboard.html">Dashboard</a>
+                <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="public-container">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="public-header">
+                <h1>Public Verification Database</h1>
+                <p>Search and browse through all verified claims. Promoting transparency and academic integrity.</p>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="public-filters">
+                <div class="search-section">
+                    <div class="search-box large">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="publicSearch" placeholder="Search claims, keywords, or sources...">
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label>Filter by Status:</label>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterByStatus('all')">All</button>
+                            <button class="filter-btn" onclick="filterByStatus('true')">
+                                <span class="status-dot true"></span> True
+                            </button>
+                            <button class="filter-btn" onclick="filterByStatus('false')">
+                                <span class="status-dot false"></span> False
+                            </button>
+                            <button class="filter-btn" onclick="filterByStatus('unknown')">
+                                <span class="status-dot unknown"></span> Unknown
+                            </button>
+                            <button class="filter-btn" onclick="filterByStatus('pending')">
+                                <span class="status-dot pending"></span> Pending
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Sort by:</label>
+                        <select id="sortBy" onchange="sortVerifications()">
+                            <option value="date_desc">Newest First</option>
+                            <option value="date_asc">Oldest First</option>
+                            <option value="title_asc">Title A-Z</option>
+                            <option value="title_desc">Title Z-A</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Stats -->
+            <div class="results-stats">
+                <span id="resultsCount">Showing 0 results</span>
+            </div>
+
+            <!-- Verifications Grid -->
+            <div class="verifications-grid" id="verificationsGrid">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Claim Details Modal -->
+    <div class="modal" id="claimModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Claim Details</h3>
+                <span class="close-btn" onclick="closeClaimModal()">&times;</span>
+            </div>
+            <div id="claimDetails" class="claim-details">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="reportClaim()">
+                    <i class="fas fa-flag"></i> Report Suspicious
+                </button>
+                <button class="btn btn-primary" onclick="closeClaimModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPublicVerifications();
+        });
+
+        document.getElementById('publicSearch').addEventListener('input', debounce(searchVerifications, 300));
+    </script>
+</body>
+</html>

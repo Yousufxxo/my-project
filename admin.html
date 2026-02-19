@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FUK BLOG</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar admin-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <h1>FUK BLOG</h1>
+                    <span>Admin Panel</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="public.html">Verifications</a>
+                <a href="admin.html" class="active">Admin</a>
+                <div class="auth-buttons">
+                    <span class="admin-badge">Administrator</span>
+                    <button onclick="logout()" class="btn btn-outline">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="container">
+            <!-- Admin Header -->
+            <div class="admin-header">
+                <h1>Administration Dashboard</h1>
+                <p>Manage verifications, users, and platform integrity</p>
+            </div>
+
+            <!-- System Stats -->
+            <div class="stats-grid admin-stats" id="adminStats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Users</h3>
+                        <p class="stat-value" id="totalUsers">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Submissions</h3>
+                        <p class="stat-value" id="totalSubmissions">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon verified">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Verified True</h3>
+                        <p class="stat-value" id="verifiedTrue">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon false">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Verified False</h3>
+                        <p class="stat-value" id="verifiedFalse">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Pending</h3>
+                        <p class="stat-value" id="pendingSubmissions">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Reports</h3>
+                        <p class="stat-value" id="totalReports">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('submissions')">Submissions</button>
+                <button class="tab-btn" onclick="switchTab('users')">Users</button>
+                <button class="tab-btn" onclick="switchTab('reports')">Reports</button>
+                <button class="tab-btn" onclick="switchTab('logs')">Activity Logs</button>
+            </div>
+
+            <!-- Submissions Management Tab -->
+            <div id="submissionsTab" class="tab-pane active">
+                <div class="admin-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="submissionSearch" placeholder="Search submissions...">
+                    </div>
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="true">True</option>
+                        <option value="false">False</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="adminSubmissions">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Claim</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminSubmissionsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Management Tab -->
+            <div id="usersTab" class="tab-pane">
+                <div class="admin-filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearch" placeholder="Search users...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="adminUsers">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Submissions</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reportsTab" class="tab-pane">
+                <div class="table-container">
+                    <table id="adminReports">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Claim</th>
+                                <th>Reported By</th>
+                                <th>Reason</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminReportsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Activity Logs Tab -->
+            <div id="logsTab" class="tab-pane">
+                <div class="logs-container">
+                    <div class="logs-filter">
+                        <select id="logType">
+                            <option value="all">All Activities</option>
+                            <option value="user">User Actions</option>
+                            <option value="admin">Admin Actions</option>
+                            <option value="system">System</option>
+                        </select>
+                    </div>
+                    <div class="logs-list" id="activityLogs">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Verification Modal -->
+    <div class="modal" id="verifyModal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Verify Submission</h3>
+                <span class="close-btn" onclick="closeVerifyModal()">&times;</span>
+            </div>
+            <div id="verificationContent">
+                <!-- Populated by JS -->
+            </div>
+            <form id="verificationForm">
+                <div class="form-group">
+                    <label for="verificationStatus">Verification Status</label>
+                    <select id="verificationStatus" required>
+                        <option value="">Select status</option>
+                        <option value="true">TRUE - Verified Correct</option>
+                        <option value="false">FALSE - Misinformation</option>
+                        <option value="unknown">UNKNOWN - Cannot Verify</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="verificationExplanation">Explanation / Justification</label>
+                    <textarea id="verificationExplanation" rows="4" required placeholder="Provide detailed explanation..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="verificationSources">Sources (Optional)</label>
+                    <textarea id="verificationSources" rows="2" placeholder="Cite your sources..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeVerifyModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Verification</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminAuth();
+            loadAdminDashboard();
+        });
+
+        document.getElementById('verificationForm').addEventListener('submit', handleVerification);
+    </script>
+</body>
+</html>
