@@ -52,49 +52,66 @@ async function handleLogin(e) {
     const remember = document.getElementById('remember')?.checked || false;
 
     try {
-        // Show loading state
         const submitBtn = e.target.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
         submitBtn.disabled = true;
 
-        // Simulate API call - Replace with actual API call
         await new Promise(resolve => setTimeout(resolve, 1500));
 
-        // Mock successful login
+        const isAdmin = email.includes('admin') || email === 'admin@fuk.edu.ng';
+        
+        // 🟢 METHOD 3 - CUSTOM NAMES BASED ON EMAIL
+        let userName = 'Guest User'; // Default name
+        
+        // Custom names for different email addresses
+        if (email === 'admin@fuk.edu.ng') {
+            userName = 'yusuf aliyu'; // Admin name
+        } else if (email === 'student@fuk.edu.ng') {
+            userName = 'kasim bello'; // Student name
+        } else if (email === 'gues@fuk.edu.ng') {
+            userName = 'Guest'; // Professor name
+        } else if (email === 'dean@fuk.edu.ng') {
+            userName = 'Dr. Amina Mohammed'; // Dean name
+        } else if (email.includes('@fuk.edu.ng')) {
+            // For any other @fuk.edu.ng email
+            const namePart = email.split('@')[0]; // Get part before @
+            userName = namePart.replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()); // Format nicely
+        } else {
+            // For external emails
+            userName = email.split('@')[0]; // Just use the username part
+        }
+        
+        // Create user data with custom name
         const userData = {
-            name: 'John Doe',
+            name: userName,  // 👈 Using our custom name
             email: email,
-            role: email.includes('admin') ? 'admin' : 'user'
+            role: isAdmin ? 'admin' : 'user',
+            avatar: isAdmin ? 'https://images.unsplash.com/photo-1560250097-0b93528c311a' : 'https://images.unsplash.com/photo-1494790108777-383ef5b24938'
         };
 
-        // Store user data
         localStorage.setItem('fuk_user', JSON.stringify(userData));
-        if (remember) {
-            localStorage.setItem('fuk_remember', 'true');
-        }
+        if (remember) localStorage.setItem('fuk_remember', 'true');
 
-        showToast('Login successful! Redirecting...', 'success');
-
-        // Redirect based on role
+        showToast(`Welcome, ${userName}!`, 'success'); // Personalized welcome
+        
         setTimeout(() => {
             if (userData.role === 'admin') {
-                window.location.href = 'admin.html';
+                window.location.href = 'admin/index.html';
             } else {
                 window.location.href = 'dashboard.html';
             }
         }, 1500);
-
+        
     } catch (error) {
         showToast('Login failed. Please check your credentials.', 'error');
-        submitBtn.innerHTML = originalText;
+        submitBtn.innerHTML = 'Login';
         submitBtn.disabled = false;
     }
 }
 
 async function handleRegister(e) {
     e.preventDefault();
-    
+
     const fullname = document.getElementById('fullname').value;
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
@@ -120,7 +137,7 @@ async function handleRegister(e) {
         await new Promise(resolve => setTimeout(resolve, 1500));
 
         showToast('Registration successful! Please login.', 'success');
-        
+
         setTimeout(() => {
             window.location.href = 'login.html';
         }, 1500);
@@ -172,33 +189,33 @@ async function loadUserDashboard() {
 
     // Mock data - Replace with API calls
     const stats = {
-        totalSubmissions: 24,
-        verifiedTrue: 12,
-        verifiedFalse: 8,
-        pending: 4
+        totalSubmissions: 10,
+        verifiedTrue: 5,
+        verifiedFalse: 2,
+        pending: 3
     };
 
     const submissions = [
         {
             id: 1,
-            title: "Climate change effects in Nigeria",
-            submitted: "2024-01-15",
+            title: "FUK Appoints New Vice-Chencellor",
+            submitted: "2025-02-04",
             status: "true",
-            explanation: "Verified by Department of Geography"
+            explanation: "Verified by Official FUK website (fukashere.edu.ng)"
         },
         {
             id: 2,
-            title: "New agricultural technique increases yield",
-            submitted: "2024-01-18",
+            title: "Federal Goverment Plans N50 Billion Investment in Federal Universities, Including FUK",
+            submitted: "2025-01-18",
             status: "pending",
-            explanation: "Under review by Faculty of Agriculture"
+            explanation: "Under review by academic committee"
         },
         {
             id: 3,
-            title: "Health benefits of local herbs",
-            submitted: "2024-01-10",
+            title: "Bandit Attack In Kashere",
+            submitted: "2025-02-04",
             status: "false",
-            explanation: "Claims exaggerated - requires clinical trials"
+            explanation: "Verified by Official FUK website (fukashere.edu.ng)"
         }
     ];
 
@@ -244,7 +261,7 @@ async function handleSubmission(e) {
         await new Promise(resolve => setTimeout(resolve, 2000));
 
         showToast('Claim submitted successfully! It will be reviewed shortly.', 'success');
-        
+
         // Reset form and hide it
         e.target.reset();
         hideSubmitForm();
@@ -289,7 +306,7 @@ async function loadAdminDashboard() {
     const submissions = [
         {
             id: 101,
-            user: "John Doe",
+            user: "Yusuf aliyu",
             claim: "New discovery in quantum physics",
             submitted: "2024-01-20",
             status: "pending"
@@ -344,7 +361,7 @@ function switchTab(tabName) {
 
     // Show selected tab
     document.getElementById(`${tabName}Tab`).classList.add('active');
-    
+
     // Add active class to clicked button
     event.target.classList.add('active');
 }
@@ -352,7 +369,7 @@ function switchTab(tabName) {
 function openVerifyModal(submissionId) {
     const modal = document.getElementById('verifyModal');
     const content = document.getElementById('verificationContent');
-    
+
     // Load submission details (mock)
     content.innerHTML = `
         <div class="submission-details">
@@ -360,7 +377,7 @@ function openVerifyModal(submissionId) {
             <p><strong>Submitted by:</strong> John Doe</p>
             <p><strong>Date:</strong> 2024-01-20</p>
             <p><strong>Content:</strong> Scientists have discovered a new particle that...</p>
-        </div>
+        </div>xf
     `;
 
     modal.classList.add('active');
@@ -394,39 +411,39 @@ async function loadPublicVerifications() {
     const verifications = [
         {
             id: 1,
-            title: "Climate change is primarily caused by human activities",
+            title: "FUK Appoints New Vice-Chencellor",
             status: "true",
-            submitted: "2024-01-15",
-            verifiedDate: "2024-01-20",
-            explanation: "Supported by 99% of peer-reviewed scientific papers",
-            category: "Science"
+            submitted: "2025-02-04",
+            verifiedDate: "2025-02-04",
+            explanation: "Official FUK website (fukashere.edu.ng)",
+            category: "school update"
         },
         {
             id: 2,
-            title: "New study shows coffee prevents all cancers",
+            title: "Bandit Attack In Kashere",
             status: "false",
-            submitted: "2024-01-18",
-            verifiedDate: "2024-01-22",
-            explanation: "Claim overstates research findings - coffee has both benefits and risks",
-            category: "Health"
+            submitted: "2025-02-04",
+            verifiedDate: "2025-02-04",
+            explanation: "Official FUK website (fukashere.edu.ng)",
+            category: "security"
         },
         {
             id: 3,
-            title: "Ancient city discovered in Amazon rainforest",
+            title: "Student arrested for protest at FUK",
             status: "unknown",
-            submitted: "2024-01-19",
-            verifiedDate: "2024-01-23",
-            explanation: "Preliminary evidence exists but requires further verification",
-            category: "Archaeology"
+            submitted: "2025-01-19",
+            verifiedDate: "202-01-23",
+            explanation: "user upload",
+            category: "user upload"
         },
         {
             id: 4,
-            title: "New treatment shows promise for Alzheimer's",
+            title: "Federal Goverment Plans N50 Billion Investment in Federal Universities, Including FUK",
             status: "pending",
-            submitted: "2024-01-21",
+            submitted: "2025-01-21",
             verifiedDate: "Pending",
             explanation: "Under review by academic committee",
-            category: "Medicine"
+            category: "staff upload"
         }
     ];
 
@@ -454,7 +471,7 @@ async function loadPublicVerifications() {
         `).join('');
 
         // Update results count
-        document.getElementById('resultsCount').textContent = 
+        document.getElementById('resultsCount').textContent =
             `Showing ${verifications.length} results`;
     }
 }
@@ -485,31 +502,33 @@ function searchVerifications() {
 function viewClaimDetails(claimId) {
     const modal = document.getElementById('claimModal');
     const details = document.getElementById('claimDetails');
-    
+
     // Mock details
     details.innerHTML = `
-        <h3>Climate change is primarily caused by human activities</h3>
+        <h3>FUK Appoints New Vice-Chencellor</h3>
         <div class="claim-status">
             <span class="status-badge status-true">VERIFIED TRUE</span>
-            <span class="verification-date">Verified: January 20, 2024</span>
+            <span class="verification-date">Verified: January 20, 2025</span>
         </div>
         
         <div class="claim-content">
             <h4>Original Claim:</h4>
-            <p>Human activities, particularly the burning of fossil fuels, are the primary driver of climate change.</p>
+            <p>FUK Appoints New Vice-Chancellor</p>
+            
         </div>
         
         <div class="verification-explanation">
             <h4>Verification Explanation:</h4>
-            <p>This claim is supported by 99% of peer-reviewed scientific papers on climate change. Major scientific organizations worldwide, including the IPCC, NASA, and NOAA, have concluded that human activities are the primary cause of global warming since the mid-20th century.</p>
+            <p>The Governing Council appointed Professor Muhammad Inuwa Ja'afaru (a professor of microbiology) as the new Vice-Chancellor in early February 2026. This followed the end of Prof. Umaru Pate's tenure (he handed over with over ₦2 billion left in the treasury). The announcement came from the Pro-Chancellor after a competitive process.
+Sources: Official FUK website (fukashere.edu.ng), Daily Trust (Feb 4, 2026), The Sun (Feb 3, 2026), Guardian Nigeria (recent handover coverage)</p>
         </div>
         
         <div class="sources">
             <h4>Sources:</h4>
             <ul>
-                <li>IPCC Sixth Assessment Report (2021)</li>
-                <li>NASA: Climate Change Evidence</li>
-                <li>NOAA: Global Climate Report</li>
+                <li>Official FUK website (fukashere.edu.ng) </li>
+                <li>Daily Trust (Feb 4, 2026),</li>
+                <li>The Sun (Feb 3, 2026), Guardian Nigeria (recent handover coverage).</li>
             </ul>
         </div>
     `;
@@ -532,21 +551,39 @@ async function loadRecentVerifications() {
     const recent = [
         {
             id: 1,
-            title: "Climate change effects in Nigeria",
+            title: "FUK Appoints New Vice-Chencellor",
             status: "true",
-            verifiedDate: "2024-01-20"
+            verifiedDate: "2025-01-26"
+        },
+        {
+            id: 1,
+            title: "NCU Approves 4 New Full-Time Programs For FUK",
+            status: "true",
+            verifiedDate: "2025-01-01"
+        },
+        {
+            id: 1,
+            title: "FUK Imposes 11:00PM Campus Movement Restriction For Security Reasons",
+            status: "true",
+            verifiedDate: "2025-01-02"
         },
         {
             id: 2,
-            title: "New agricultural technique",
+            title: "Federal Goverment Plans N50 Billion Investment in Federal Universities, Including FUK",
             status: "pending",
-            verifiedDate: "Pending"
+            verifiedDate: "pending"
         },
         {
             id: 3,
-            title: "Health benefits of local herbs",
+            title: "Bandit Attack In Kashere",
             status: "false",
-            verifiedDate: "2024-01-10"
+            verifiedDate: "2025-01-10"
+        },
+        {
+            id: 4,
+            title: "Student arrested for protest at FUK",
+            status: "false",
+            verifiedDate: "2025-01-10"
         }
     ];
 
@@ -629,8 +666,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close mobile menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (navMenu && navMenu.classList.contains('active') && 
-            !navMenu.contains(e.target) && 
+        if (navMenu && navMenu.classList.contains('active') &&
+            !navMenu.contains(e.target) &&
             !menuToggle.contains(e.target)) {
             navMenu.classList.remove('active');
         }
@@ -655,6 +692,121 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+
+// ===== LOADER PAGE FUNCTIONALITY =====
+const loaderMessages = {
+    'index.html': [
+        'Welcome to FUK BLOG',
+        'verify the rumors...',
+    ],
+    'login.html': [
+        'Welcome back',
+        'Verifying credentials...'
+    ],
+    'register.html': [
+        'Setting up',
+        'Join the community',
+        'Creating account...',
+        'Welcome to FUK'
+    ],
+    'dashboard.html': [
+        'Loading your dashboard',
+        'Welcome back'
+    ],
+    'public.html': [
+        'Loading...'
+    ],
+    'admin/index.html': [
+        'Admin access',
+        'Welcome Admin'
+    ]
+};
+
+// Function to get current page name
+function getCurrentPage() {
+    const path = window.location.pathname;
+    if (path.includes('admin/index.html')) return 'admin/index.html';
+    if (path.includes('login.html')) return 'login.html';
+    if (path.includes('register.html')) return 'register.html';
+    if (path.includes('dashboard.html')) return 'dashboard.html';
+    if (path.includes('public.html')) return 'public.html';
+    return 'index.html';
+}
+
+// Typing animation function
+async function typeWriter(text, element, speed = 70) {
+    return new Promise(resolve => {
+        let i = 0;
+        element.textContent = '';
+        
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else {
+                resolve();
+            }
+        }
+        
+        type();
+    });
+}
+
+// Main loader function
+async function initLoader() {
+    const loader = document.getElementById('loader');
+    if (!loader) return;
+    
+    const typingElement = document.getElementById('typingText');
+    const progressBar = document.getElementById('progressBar');
+    const currentPage = getCurrentPage();
+    const messages = loaderMessages[currentPage] || loaderMessages['index.html'];
+    
+    let progress = 0;
+    
+    // Simulate loading progress
+    const progressInterval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress > 100) progress = 100;
+        progressBar.style.width = progress + '%';
+    }, 200);
+    
+    // Cycle through messages
+    for (let i = 0; i < messages.length; i++) {
+        await typeWriter(messages[i], typingElement, 70);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        // Clear for next message (with fade effect)
+        typingElement.style.opacity = '0';
+        await new Promise(resolve => setTimeout(resolve, 300));
+        typingElement.textContent = '';
+        typingElement.style.opacity = '1';
+    }
+    
+    // Final message
+    await typeWriter('Ready!', typingElement, 100);
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    clearInterval(progressInterval);
+    progressBar.style.width = '100%';
+    
+    // Fade out loader
+    await new Promise(resolve => setTimeout(resolve, 500));
+    loader.classList.add('fade-out');
+    
+    // Remove loader after animation
+    setTimeout(() => {
+        loader.style.display = 'none';
+    }, 500);
+}
+
+// Initialize loader when page loads
+document.addEventListener('DOMContentLoaded', () => {
+    initLoader();
+});
+
 
 // Export functions for global use
 window.handleLogin = handleLogin;

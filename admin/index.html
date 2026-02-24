@@ -439,11 +439,28 @@
     </style>
 </head>
 <body>
+    <!-- LOADER PAGE - Add right after <body> -->
+<div class="loader-wrapper" id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">
+            <img src="img/img/cropped-logoFuk.webp" alt="FUK Logo">
+            <div class="logo-glow"></div>
+        </div>
+        <div class="loader-text">
+            <span class="typing-text" id="typingText"></span>
+            <span class="cursor">|</span>
+        </div>
+        <div class="loader-progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+</div>
+
     <!-- Main Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
-                <i class="fas fa-shield-alt"></i>
+              <div class="logo">
+                <img src="img/img/cropped-logoFuk.webp" alt="">
                 <div>
                     <h1>FUK BLOG</h1>
                     <span>Admin Panel</span>
@@ -472,9 +489,9 @@
         <aside class="admin-sidebar">
             <div class="admin-profile">
                 <div class="admin-avatar">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Admin">
+                    <img src="img/img/IMG_7780.jpg" alt="Admin">
                 </div>
-                <h3 class="admin-name">Dr. Ibrahim Musa</h3>
+                <h3 class="admin-name">yusuf Aliyu</h3>
                 <span class="admin-role">Chief Administrator</span>
             </div>
 
@@ -514,7 +531,7 @@
             <div class="admin-header">
                 <div class="admin-title">
                     <h1>Dashboard Overview</h1>
-                    <p>Welcome back, Dr. Ibrahim. Here's what's happening with FUK BLOG today.</p>
+                    <p>Welcome back, Here's what's happening with FUK BLOG today.</p>
                 </div>
                 <div class="admin-actions">
                     <button class="btn btn-outline" onclick="exportReport()">
